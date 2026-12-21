@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android/app/src/main/res/layout/po_widget_row_tanggal.xml -->
+<!-- Baris folder tanggal (level 2): ikon folder KUNING + panah buka/tutup.
+     V14: teks + total dikasih singleLine + ellipsize="end" supaya
+     tidak pernah melipat ke bawah (sama seperti row kastamer).
+     ID TETAP SAMA: baris_tanggal, row_tanggal_teks,
+     row_tanggal_total, row_tanggal_panah. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/baris_tanggal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/po_widget_folder_tanggal_bg"
+    android:paddingStart="24dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:paddingEnd="8dp">
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_folder_kuning"
+        android:contentDescription="Folder tanggal" />
+
+    <TextView
+        android:id="@+id/row_tanggal_teks"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:paddingStart="6dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/row_tanggal_total"
+        android:paddingStart="6dp"
+        android:ellipsize="end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="#666666"
+        android:singleLine="true"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/row_tanggal_panah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="▶"
+        android:textSize="12sp"
+        android:textColor="#666666"
+        android:paddingStart="6dp"
+        android:singleLine="true"
+        android:maxLines="1" />
+</LinearLayout>
