@@ -133,7 +133,7 @@ class PengamanFaktur extends StatelessWidget {
                 child: RotatedBox(
                   quarterTurns: 3,
                   child: Text(
-                    'TB. Jaya Abadi',
+                    'TB. JAYA ABADI',
                     style: TextStyle(
                       fontSize: 48,
                       fontWeight: FontWeight.bold,

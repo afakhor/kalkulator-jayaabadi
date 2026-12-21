@@ -129,7 +129,7 @@ List<String> barisStruk(
   PoOrder po, {
   required int kolom,
   required String nomor,
-  String namaToko = 'TB. Jaya Abadi',
+  String namaToko = 'TB. JAYA ABADI',
   bool blokir = false,
 }) {
   final h = hitungPO(po);
@@ -226,7 +226,7 @@ Future<Uint8List> pdfThermalBytes(
   PoOrder po,
   UkuranKertas k, {
   required String nomor,
-  String namaToko = 'TB. Jaya Abadi',
+  String namaToko = 'TB. JAYA ABADI',
   bool blokir = false,
 }) async {
   final baris = barisStruk(po,
@@ -268,7 +268,7 @@ Future<File> buatPdfThermal(
   PoOrder po,
   UkuranKertas k, {
   required String nomor,
-  String namaToko = 'TB. Jaya Abadi',
+  String namaToko = 'TB. JAYA ABADI',
   bool blokir = false,
 }) async {
   final dir = await getTemporaryDirectory();
@@ -284,7 +284,7 @@ Future<void> tampilkanPrintThermal(
   BuildContext context,
   PoOrder po, {
   required String garam,
-  String namaToko = 'TB. Jaya Abadi',
+  String namaToko = 'TB. JAYA ABADI',
   bool blokir = false,
 }) async {
   final prefs = await SharedPreferences.getInstance();

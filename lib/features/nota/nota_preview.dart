@@ -139,7 +139,7 @@ class NotaPreview extends StatefulWidget {
   const NotaPreview({
     super.key,
     required this.po,
-    this.namaToko = 'TB. Jaya Abadi',
+    this.namaToko = 'TB. JAYA ABADI',
     this.onChanged,
     this.tampilkanBlokir = false,
   });

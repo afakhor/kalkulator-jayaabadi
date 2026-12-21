@@ -151,7 +151,7 @@ pw.Widget _watermarkTipisPdf(String teks) => pw.ClipRect(
       ),
     );
 
-Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. Jaya Abadi', String? garam, bool tampilkanBlokir = false}) async {
+Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. JAYA ABADI', String? garam, bool tampilkanBlokir = false}) async {
   final h = hitungPO(po);
   final pdf = pw.Document();
   final telp = po.customer.nomorWA.trim();
@@ -301,7 +301,7 @@ Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. Jaya
 // FIX SHARE WA PDF: buat file di getTemporaryDirectory, pakai Share.shareXFiles
 // Jangan pakai path_provider getApplicationDocumentsDirectory yang kadang WA tidak bisa baca,
 // dan jangan pakai Share.share (teks) untuk PDF.
-Future<void> shareNotaPdf(PoOrder po, {String namaToko = 'TB. Jaya Abadi', String? garam, bool tampilkanBlokir = false}) async {
+Future<void> shareNotaPdf(PoOrder po, {String namaToko = 'TB. JAYA ABADI', String? garam, bool tampilkanBlokir = false}) async {
   final dir = await getTemporaryDirectory();
   final file = await buatPDFNota(po, dir, namaToko: namaToko, garam: garam, tampilkanBlokir: tampilkanBlokir);
   // Pastikan file benar-benar ada sebelum share

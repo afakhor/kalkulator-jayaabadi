@@ -44,20 +44,20 @@ String _isiUntukSegel(PoOrder po, String namaToko) {
 }
 
 /// Cek 4 karakter dari isi PO + garam + kunci. Contoh: 8030
-String hitungCek(PoOrder po, [String namaToko = 'TB. Jaya Abadi']) {
+String hitungCek(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) {
   final hmac = Hmac(sha256, utf8.encode(kunciRahasiaToko));
   final hasil = hmac.convert(utf8.encode(_isiUntukSegel(po, namaToko)));
   return hasil.toString().substring(0, 4).toUpperCase();
 }
 
 /// Segel yang disimpan di po.segel saat PO dibuat/disimpan.
-String segelUntuk(PoOrder po, [String namaToko = 'TB. Jaya Abadi']) =>
+String segelUntuk(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) =>
     hitungCek(po, namaToko);
 
 /// Nomor aman yang tercetak di faktur: id + garam + cek.
 /// Cek dihitung dengan garam yang DICETAK (bukan po.kodeAcak), supaya
 /// nomor selalu valid walaupun garam diteruskan dari Preview.
-String nomorAman(PoOrder po, String garam, [String namaToko = 'TB. Jaya Abadi']) {
+String nomorAman(PoOrder po, String garam, [String namaToko = 'TB. JAYA ABADI']) {
   final poCetak = garam == po.kodeAcak ? po : po.copyWith(kodeAcak: garam);
   return '${po.id}-$garam-${hitungCek(poCetak, namaToko)}';
 }
@@ -66,7 +66,7 @@ String nomorAman(PoOrder po, String garam, [String namaToko = 'TB. Jaya Abadi'])
 /// false = isi sudah berubah tanpa lewat simpan aplikasi (SUDAH DIUBAH).
 /// Segel kosong (PO lama sebelum fitur ini) dianggap masih asli,
 /// supaya faktur lamamu tidak tiba-tiba tertutup papan merah.
-bool segelCocok(PoOrder po, [String namaToko = 'TB. Jaya Abadi']) =>
+bool segelCocok(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) =>
     po.segel.isEmpty || po.segel == segelUntuk(po, namaToko);
 
 /// Verifikasi dari nomor tercetak: garam di nomor harus sama dengan
@@ -74,7 +74,7 @@ bool segelCocok(PoOrder po, [String namaToko = 'TB. Jaya Abadi']) =>
 /// FIX: nomor dibaca dari BELAKANG (2 bagian terakhir = garam + cek),
 /// karena id PO sendiri mengandung '-' ('B.W - 000001B.I'), jadi
 /// split('-') lalu ambil bagian[1] akan salah baca garamnya.
-bool verifikasiNomor(String nomor, PoOrder po, [String namaToko = 'TB. Jaya Abadi']) {
+bool verifikasiNomor(String nomor, PoOrder po, [String namaToko = 'TB. JAYA ABADI']) {
   final bagian = nomor.split('-');
   if (bagian.length < 3) return false;
   final garamCetak = bagian[bagian.length - 2];
