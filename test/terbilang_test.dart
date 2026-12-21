@@ -1,7 +1,7 @@
 // Tes fungsi terbilang (angka -> kata) di nota_pola_aman.dart.
 // Jalankan: flutter test test/terbilang_test.dart
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/features/nota/nota_pola_aman.dart';
+import 'package:kalkulator_jayaabadi/features/nota/nota_pola_aman.dart';
 
 void main() {
   test('angka kecil & belasan', () {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/features/nota/printer_bluetooth.dart';
+import 'package:kalkulator_jayaabadi/features/nota/printer_bluetooth.dart';
 
 // Tes byte ESC/POS (tanpa printer sungguhan).
 void main() {

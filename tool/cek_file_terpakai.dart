@@ -137,12 +137,12 @@ String _norm(String p) {
 // Baca nama package dari pubspec.yaml (misal po_kalkulator_p2p).
 String _namaPackage() {
   final pub = File('pubspec.yaml');
-  if (!pub.existsSync()) return 'po_kalkulator_p2p';
+  if (!pub.existsSync()) return 'kalkulator_jayaabadi';
   for (final line in pub.readAsLinesSync()) {
     final t = line.trim();
     if (t.startsWith('name:')) return t.substring('name:'.length).trim();
   }
-  return 'po_kalkulator_p2p';
+  return 'kalkulator_jayaabadi';
 }
 
 // Buang komentar // dan /* */ supaya import yang dikomentari tidak kehitung.

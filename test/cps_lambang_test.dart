@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/features/po/cps_lambang.dart';
+import 'package:kalkulator_jayaabadi/features/po/cps_lambang.dart';
 
 void main() {
   test('contoh Wingchun: nama, satuan, qty persis', () {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/features/po/draft_kilat.dart';
+import 'package:kalkulator_jayaabadi/features/po/draft_kilat.dart';
 
 void main() {
   test('draft banyak varian, harga, dan satuan', () {

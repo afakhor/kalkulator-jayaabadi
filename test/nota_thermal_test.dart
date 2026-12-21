@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/features/nota/nota_thermal.dart';
-import 'package:po_kalkulator_p2p/features/po/po_models.dart';
+import 'package:kalkulator_jayaabadi/features/nota/nota_thermal.dart';
+import 'package:kalkulator_jayaabadi/features/po/po_models.dart';
 
 void main() {
   final po = PoOrder(
@@ -36,7 +36,7 @@ void main() {
   test('penutup: nama toko tidak terbelah di semua ukuran kertas', () {
     for (final k in ukuranThermal) {
       final b = barisStruk(po, kolom: k.kolom, nomor: 'X');
-      expect(b.where((s) => s.contains('BASKORO WINGCHUN,')).length, 1, reason: k.nama);
+      expect(b.where((s) => s.contains('TB. Jaya Abadi,')).length, 1, reason: k.nama);
     }
   });
 }

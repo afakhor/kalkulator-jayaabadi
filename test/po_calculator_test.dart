@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:po_kalkulator_p2p/core/formatter.dart';
-import 'package:po_kalkulator_p2p/features/calculator/po_calculator.dart';
-import 'package:po_kalkulator_p2p/features/po/parse_cepat.dart';
-import 'package:po_kalkulator_p2p/features/po/po_models.dart';
+import 'package:kalkulator_jayaabadi/core/formatter.dart';
+import 'package:kalkulator_jayaabadi/features/calculator/po_calculator.dart';
+import 'package:kalkulator_jayaabadi/features/po/parse_cepat.dart';
+import 'package:kalkulator_jayaabadi/features/po/po_models.dart';
 
 void main() {
   test('hitungPO menghitung subtotal, diskon, ongkir, totalAkhir, sisaBayar',

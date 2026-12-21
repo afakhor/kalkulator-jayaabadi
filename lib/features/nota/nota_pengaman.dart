@@ -133,7 +133,7 @@ class PengamanFaktur extends StatelessWidget {
                 child: RotatedBox(
                   quarterTurns: 3,
                   child: Text(
-                    'BASKORO WINGCHUN',
+                    'TB. Jaya Abadi',
                     style: TextStyle(
                       fontSize: 48,
                       fontWeight: FontWeight.bold,

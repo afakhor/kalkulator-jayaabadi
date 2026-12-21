@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.kalkulator_po"
+        applicationId = "com.jayaabadi.baskorowingchun.kalkulator_jayaabadi"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

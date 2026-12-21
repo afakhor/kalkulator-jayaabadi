@@ -139,7 +139,7 @@ class NotaPreview extends StatefulWidget {
   const NotaPreview({
     super.key,
     required this.po,
-    this.namaToko = 'BASKORO WINGCHUN',
+    this.namaToko = 'TB. Jaya Abadi',
     this.onChanged,
     this.tampilkanBlokir = false,
   });
@@ -402,7 +402,7 @@ class _NotaPreviewState extends State<NotaPreview> {
                       bibitDari(nomor) + 1,
                       16),
                   const SizedBox(height: 2),
-                  _iris(const Text('BABE INFO', style: TextStyle(fontSize: 10)), bibitDari(nomor) + 2, 10),
+                  _iris(const Text('Jl. Mayjen Widodo, Ramah, Kertosono, Kec. Gading, Kabupaten Probolinggo, Jawa Timur 67292', style: TextStyle(fontSize: 9)), bibitDari(nomor) + 2, 9),
                 ],
               ),
             ),
@@ -578,7 +578,7 @@ class _NotaPreviewState extends State<NotaPreview> {
                 Column(children: [
                   const Text('Hormat Kami,', style: TextStyle(fontSize: 11)),
                   const SizedBox(height: 28),
-                  Text('( ${widget.namaToko} )',
+                  const Text('( Bu Nurul )',
                       style: const TextStyle(fontSize: 11)),
                 ]),
               ]),
