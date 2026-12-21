@@ -58,13 +58,13 @@
         android:orientation="horizontal"
         android:gravity="center">
 
-        <View
+        <TextView
             android:layout_width="4dp"
             android:layout_height="match_parent"
             android:layout_marginEnd="90dp"
             android:background="#3A3A3A" />
 
-        <View
+        <TextView
             android:layout_width="4dp"
             android:layout_height="match_parent"
             android:layout_marginStart="90dp"
