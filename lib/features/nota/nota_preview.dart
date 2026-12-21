@@ -578,7 +578,7 @@ class _NotaPreviewState extends State<NotaPreview> {
                 Column(children: [
                   const Text('Hormat Kami,', style: TextStyle(fontSize: 11)),
                   const SizedBox(height: 28),
-                  const Text('( Bu Nurul )',
+                  Text('( Bu Nurul )',
                       style: const TextStyle(fontSize: 11)),
                 ]),
               ]),
