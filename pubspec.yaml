@@ -1,0 +1,74 @@
+name: po_kalkulator_p2p
+description: Kalkulator PO P2P - rasa nulis, offline first.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+  flutter: '>=3.35.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.5.3
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+  google_fonts: ^6.2.1
+  intl: ^0.20.2
+  pdf: ^3.11.1
+  share_plus: ^10.1.2
+  url_launcher: ^6.3.1
+  speech_to_text: ^7.0.0
+  image_picker: ^1.1.2
+  vibration: ^2.0.0
+  audioplayers: ^6.1.0
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  # FIX CI analyze 08 Des: 3 package ini DIPAKAI kode tapi belum terdaftar
+  # di pubspec, jadi analyze error uri_does_not_exist / undefined_class:
+  # - file_picker  -> lib/core/backup_bskr.dart (restore .bskr)
+  # - crypto       -> lib/features/nota/nota_hash.dart (HMAC segel)
+  # - path_provider-> lib/core/backup_bskr.dart + lib/features/nota/nota_pdf.dart
+  # Tanpa ini, pub get lolos tapi analyze gagal. Dependency lain tidak diubah.
+  file_picker: ^8.1.0
+  crypto: ^3.0.6
+  # PRINT THERMAL BLUETOOTH (10 Des): tombol Print langsung kirim struk
+  # ke printer thermal Bluetooth (ESC/POS), tanpa PDF / RawBT.
+  # - print_bluetooth_thermal -> sambung & kirim byte ke printer
+  # - permission_handler      -> minta izin "Perangkat di sekitar" (Android 12+)
+  # permission_handler SENGAJA ^11.4.0 (bukan 13.x): versi 13 butuh
+  # compileSdk 37 & minSdk 24, rawan bikin build APK gagal.
+  print_bluetooth_thermal: ^1.2.1
+  permission_handler: ^11.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  analyzer: ^6.4.1
+# JANGAN naikkan ke ^14.7.0 walau freezed menyarankan: hive_generator
+# 2.0.1 butuh analyzer <7.0.0, pub get akan GAGAL (terbukti di CI).
+# Peringatan freezed soal analyzer itu hanya warning, build tetap jalan.
+  freezed: ^2.5.2
+  json_serializable: ^6.8.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+
+# FIX BUILD APK (kembali muncul di CI 08 Des):
+# - CI me-resolve image 4.11.0 + archive 4.0.9.
+# - image 4.11.0 memanggil ZLibDecoder().decodeLazy(...)
+# - archive 4.0.9 TIDAK punya decodeLazy -> build gagal di png_decoder.dart.
+# Pasangan yang cocok: image 4.5.4 (sudah tidak manggil decodeLazy)
+# + archive 4.0.7. Kunci KEDUANYA lewat dependency_overrides.
+# Jangan hapus blok ini sampai pdf / image di-upgrade ke versi yang
+# saling cocok. Dependency lain tidak diubah.
+dependency_overrides:
+  archive: 4.0.7
+  image: 4.5.4
+
+flutter:
+  uses-material-design: true
