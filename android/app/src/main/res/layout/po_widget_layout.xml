@@ -17,17 +17,18 @@
         android:background="@drawable/po_widget_papan_kayu"
         android:paddingTop="10dp"
         android:paddingBottom="8dp"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingStart="3dp"
+        android:paddingEnd="3dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:text="TB. JAYA ABADI"
             android:fontFamily="serif"
-            android:textSize="24sp"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:letterSpacing="0.08"
+            android:letterSpacing="0.02"
             android:textColor="#F7E7C8"
             android:singleLine="true" />
 
