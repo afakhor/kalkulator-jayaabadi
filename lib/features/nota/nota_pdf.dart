@@ -151,7 +151,7 @@ pw.Widget _watermarkTipisPdf(String teks) => pw.ClipRect(
       ),
     );
 
-Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. JAYA ABADI', String? garam, bool tampilkanBlokir = false}) async {
+Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. AS BANGUNAN', String? garam, bool tampilkanBlokir = false}) async {
   final h = hitungPO(po);
   final pdf = pw.Document();
   final telp = po.customer.nomorWA.trim();
@@ -182,7 +182,7 @@ Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. JAYA
         pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
           pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
             _irisPdf(pw.Text(namaToko, style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold)), bibitDari(nomor) + 1, 22),
-            _irisPdf(pw.Text('Jl. Mayjen Widodo, Ramah, Kertosono, Kec. Gading, Kabupaten Probolinggo, Jawa Timur 67292', style: const pw.TextStyle(fontSize: 9)), bibitDari(nomor) + 2, 9),
+            _irisPdf(pw.Text('Jl. Cisadane, Perum Grand Athaya 2, depan Perum Pamo Griya Indah', style: const pw.TextStyle(fontSize: 9)), bibitDari(nomor) + 2, 9),
           ]),
           _irisPdf(pw.Text('FAKTUR', style: pw.TextStyle(fontSize: 28, fontWeight: pw.FontWeight.bold)), bibitDari(nomor) + 3, 28),
         ]),
@@ -271,7 +271,7 @@ Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. JAYA
                 pw.Column(children: [
                   pw.Text('Hormat Kami,'),
                   pw.SizedBox(height: 28),
-                  pw.Text('( Bu Nurul )'),
+                  pw.Text('( Bp. Arif Perdana Kusuma )'),
                 ]),
               ],
             ),
@@ -301,7 +301,7 @@ Future<File> buatPDFNota(PoOrder po, Directory dir, {String namaToko = 'TB. JAYA
 // FIX SHARE WA PDF: buat file di getTemporaryDirectory, pakai Share.shareXFiles
 // Jangan pakai path_provider getApplicationDocumentsDirectory yang kadang WA tidak bisa baca,
 // dan jangan pakai Share.share (teks) untuk PDF.
-Future<void> shareNotaPdf(PoOrder po, {String namaToko = 'TB. JAYA ABADI', String? garam, bool tampilkanBlokir = false}) async {
+Future<void> shareNotaPdf(PoOrder po, {String namaToko = 'TB. AS BANGUNAN', String? garam, bool tampilkanBlokir = false}) async {
   final dir = await getTemporaryDirectory();
   final file = await buatPDFNota(po, dir, namaToko: namaToko, garam: garam, tampilkanBlokir: tampilkanBlokir);
   // Pastikan file benar-benar ada sebelum share

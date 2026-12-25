@@ -124,7 +124,7 @@ String teksMicro({
   required String pelanggan,
   String pemisah = '•',
 }) =>
-    '${namaToko.toUpperCase()}${pemisah}Jl. Mayjen Widodo, Ramah, Kertosono, Kec. Gading, Kabupaten Probolinggo, Jawa Timur 67292$pemisah$nomor$pemisah'
+    '${namaToko.toUpperCase()}${pemisah}Jl. Cisadane, Perum Grand Athaya 2, depan Perum Pamo Griya Indah$pemisah$nomor$pemisah'
     '$total$pemisah${pelanggan.toUpperCase()}$pemisah';
 
 /// Ulang [teks] sampai minimal [panjang] huruf (untuk mengisi 1 garis).
@@ -145,7 +145,7 @@ String teksWatermark({
   required String totalRp,
   String pemisah = '•',
 }) =>
-    '${namaToko.toUpperCase()} $pemisah Jl. Mayjen Widodo, Ramah, Kertosono, Kec. Gading, Kabupaten Probolinggo, Jawa Timur 67292 $pemisah $nomor $pemisah $totalRp $pemisah ';
+    '${namaToko.toUpperCase()} $pemisah Jl. Cisadane, Perum Grand Athaya 2, depan Perum Pamo Griya Indah $pemisah $nomor $pemisah $totalRp $pemisah ';
 
 /// LAPIS 5: PITA CEK — satu baris yang MASIH KEBACA MATA (bukan microtext).
 /// Isinya KOP + BABE INFO + nomor + jumlah barang + total + pelanggan.
@@ -162,7 +162,7 @@ String teksPitaCek({
   required int jumlahBarang,
   String pemisah = '•',
 }) =>
-    'ASLI $pemisah ${namaToko.toUpperCase()} $pemisah Jl. Mayjen Widodo, Ramah, Kertosono, Kec. Gading, Kabupaten Probolinggo, Jawa Timur 67292 $pemisah '
+    'ASLI $pemisah ${namaToko.toUpperCase()} $pemisah Jl. Cisadane, Perum Grand Athaya 2, depan Perum Pamo Griya Indah $pemisah '
     '$nomor $pemisah $jumlahBarang BARANG $pemisah TOTAL $totalRp $pemisah '
     '${pelanggan.toUpperCase()}';
 

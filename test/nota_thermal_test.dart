@@ -36,7 +36,7 @@ void main() {
   test('penutup: nama toko tidak terbelah di semua ukuran kertas', () {
     for (final k in ukuranThermal) {
       final b = barisStruk(po, kolom: k.kolom, nomor: 'X');
-      expect(b.where((s) => s.contains('TB. JAYA ABADI,')).length, 1, reason: k.nama);
+      expect(b.where((s) => s.contains('TB. AS BANGUNAN,')).length, 1, reason: k.nama);
     }
   });
 }

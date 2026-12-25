@@ -7,7 +7,7 @@
     android:animateLayoutChanges="true"
     android:padding="8dp">
 
-    <!-- Papan nama kayu seperti gambar: TB. JAYA ABADI + ornamen + ARSIP PO -->
+    <!-- Papan nama kayu seperti gambar: TB. AS BANGUNAN + ornamen + ARSIP PO -->
     <LinearLayout
         android:id="@+id/widget_header"
         android:layout_width="match_parent"
@@ -24,9 +24,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="TB. JAYA ABADI"
+            android:text="TB. AS BANGUNAN"
             android:fontFamily="serif"
-            android:textSize="20sp"
+            android:textSize="19sp"
             android:textStyle="bold"
             android:letterSpacing="0.02"
             android:textColor="#F7E7C8"

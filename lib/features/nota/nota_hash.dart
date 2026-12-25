@@ -44,41 +44,50 @@ String _isiUntukSegel(PoOrder po, String namaToko) {
 }
 
 /// Cek 4 karakter dari isi PO + garam + kunci. Contoh: 8030
-String hitungCek(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) {
+String hitungCek(PoOrder po, [String namaToko = 'TB. AS BANGUNAN']) {
   final hmac = Hmac(sha256, utf8.encode(kunciRahasiaToko));
   final hasil = hmac.convert(utf8.encode(_isiUntukSegel(po, namaToko)));
   return hasil.toString().substring(0, 4).toUpperCase();
 }
 
 /// Segel yang disimpan di po.segel saat PO dibuat/disimpan.
-String segelUntuk(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) =>
+String segelUntuk(PoOrder po, [String namaToko = 'TB. AS BANGUNAN']) =>
     hitungCek(po, namaToko);
 
 /// Nomor aman yang tercetak di faktur: id + garam + cek.
 /// Cek dihitung dengan garam yang DICETAK (bukan po.kodeAcak), supaya
 /// nomor selalu valid walaupun garam diteruskan dari Preview.
-String nomorAman(PoOrder po, String garam, [String namaToko = 'TB. JAYA ABADI']) {
+String nomorAman(PoOrder po, String garam, [String namaToko = 'TB. AS BANGUNAN']) {
   final poCetak = garam == po.kodeAcak ? po : po.copyWith(kodeAcak: garam);
   return '${po.id}-$garam-${hitungCek(poCetak, namaToko)}';
 }
+
+/// Nama toko sebelum ganti nama. Segel PO lama dihitung dari nama ini,
+/// jadi pemeriksaannya tetap diterima supaya PO lama tidak tiba-tiba
+/// tertutup papan merah. PO baru selalu disegel dengan nama baru.
+const String _namaTokoLama = 'TB. JAYA ABADI';
 
 /// true = isi masih sama dengan saat disegel (ASLI).
 /// false = isi sudah berubah tanpa lewat simpan aplikasi (SUDAH DIUBAH).
 /// Segel kosong (PO lama sebelum fitur ini) dianggap masih asli,
 /// supaya faktur lamamu tidak tiba-tiba tertutup papan merah.
-bool segelCocok(PoOrder po, [String namaToko = 'TB. JAYA ABADI']) =>
-    po.segel.isEmpty || po.segel == segelUntuk(po, namaToko);
+bool segelCocok(PoOrder po, [String namaToko = 'TB. AS BANGUNAN']) =>
+    po.segel.isEmpty ||
+    po.segel == segelUntuk(po, namaToko) ||
+    po.segel == segelUntuk(po, _namaTokoLama);
 
 /// Verifikasi dari nomor tercetak: garam di nomor harus sama dengan
 /// garam PO, dan cek di nomor harus sama dengan cek isi PO saat ini.
 /// FIX: nomor dibaca dari BELAKANG (2 bagian terakhir = garam + cek),
 /// karena id PO sendiri mengandung '-' ('B.W - 000001B.I'), jadi
 /// split('-') lalu ambil bagian[1] akan salah baca garamnya.
-bool verifikasiNomor(String nomor, PoOrder po, [String namaToko = 'TB. JAYA ABADI']) {
+bool verifikasiNomor(String nomor, PoOrder po, [String namaToko = 'TB. AS BANGUNAN']) {
   final bagian = nomor.split('-');
   if (bagian.length < 3) return false;
   final garamCetak = bagian[bagian.length - 2];
   if (po.kodeAcak.isNotEmpty && garamCetak != po.kodeAcak) return false;
   final poCetak = garamCetak == po.kodeAcak ? po : po.copyWith(kodeAcak: garamCetak);
-  return bagian.last == hitungCek(poCetak, namaToko);
+  // Nomor tercetak sebelum ganti nama memakai cek nama lama.
+  return bagian.last == hitungCek(poCetak, namaToko) ||
+      bagian.last == hitungCek(poCetak, _namaTokoLama);
 }

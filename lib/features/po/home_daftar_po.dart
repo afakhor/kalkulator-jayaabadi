@@ -8973,7 +8973,7 @@ class _S extends ConsumerState<HomeDaftarPO> with WidgetsBindingObserver {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Text(
-              'TB. JAYA ABADI',
+              'TB. AS BANGUNAN',
               style: TextStyle(
                   color: Colors.white,
                   fontSize: 11,
